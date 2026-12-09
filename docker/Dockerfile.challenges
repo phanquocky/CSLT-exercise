@@ -1,0 +1,10 @@
+FROM gcc:14-bookworm AS builder
+WORKDIR /build
+COPY levels ./levels
+COPY docker/build-levels.sh ./
+RUN sh ./build-levels.sh
+
+FROM debian:bookworm-slim
+COPY --from=builder /out/challenges /opt/challenges
+COPY --from=builder /out/flags /opt/flags
+USER 65534:65534

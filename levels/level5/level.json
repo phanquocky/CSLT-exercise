@@ -1,0 +1,14 @@
+{
+  "title": "Level 5 — Trà Sữa Mây",
+  "difficulty": "medium",
+  "summary": "Mỗi lượt chạy, quán Trà Sữa Mây sinh ngẫu nhiên một mã voucher \"Miễn phí 1 ly\". Hàm is_valid_voucher() so sánh mã bạn nhập với mã thật. Sau mỗi lượt, chương trình in ra voucher đúng của lượt đó, nhưng lượt sau mã sẽ khác.\n\nInput: mã voucher.\nVí dụ: TRASUA-123456\n\nMục tiêu: được chương trình chấp nhận voucher để nhận mã ly miễn phí (flag).",
+  "concepts": [
+    "string",
+    "hàm",
+    "thư viện chuẩn"
+  ],
+  "inputMode": "argv",
+  "generatorEnabled": true,
+  "hint": "strncmp(a, b, n) chỉ so sánh n ký tự đầu của hai chuỗi. Trong is_valid_voucher(), n chính là strlen(code), tức độ dài mã bạn nhập. Nếu bạn nhập một mã chỉ dài 3 ký tự thì chương trình so sánh mấy ký tự với voucher thật? Nhìn các voucher đúng được in ra sau mỗi lượt: chúng có phần nào luôn giống nhau?",
+  "requiresFlagFrom": "level4"
+}

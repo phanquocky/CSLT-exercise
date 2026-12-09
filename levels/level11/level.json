@@ -1,0 +1,15 @@
+{
+  "title": "Level 11 — B2B Mart",
+  "difficulty": "insane",
+  "summary": "B2B Mart là hệ thống đặt hàng sỉ. Bạn tạo một đơn hàng với số dòng dự kiến, và chương trình malloc() đủ bộ nhớ cho chừng đó dòng (tối đa 4 KB). Mỗi dòng (struct order_line) gồm mã hàng và số lượng. Đăng nhập sẽ tạo một phiên (struct session) trên heap với quyền khách hàng. Chỉ quản trị viên mới xem được bảng giá nhập.\n\nInput: mỗi dòng là một lệnh.\n- order <số dòng>: tạo đơn hàng (chỉ được tạo một lần)\n- add <mã hàng> <số lượng>: thêm một dòng vào đơn, số lượng từ 1 đến 999\n- view: xem đơn hàng\n- login <tên>: đăng nhập\n- whoami: xem tên và quyền\n- prices: xem bảng giá nhập (chỉ dành cho quản trị viên)\nVí dụ:\norder 3\nadd SUA01 20\nlogin an\nview\n\nMục tiêu: có được quyền quản trị rồi dùng lệnh prices để xem bảng giá nhập (flag).",
+  "concepts": [
+    "heap",
+    "malloc",
+    "kiểu dữ liệu",
+    "memory corruption"
+  ],
+  "inputMode": "stdin",
+  "generatorEnabled": true,
+  "hint": "bytes = capacity * sizeof(struct order_line) được tính bằng size_t (64 bit) rồi cắt xuống int (32 bit). Ví dụ 268435457 × 16 = 4294967312 = 2^32 + 16, cắt còn 16: malloc chỉ cấp 16 byte nhưng đơn hàng cho phép tới 268 triệu dòng. Tạo đơn như vậy, sau đó login, rồi add từng dòng và gõ whoami sau mỗi lần add để xem dòng thứ mấy bắt đầu ghi đè lên session. Mỗi chunk nhỏ của glibc có thêm 16 byte header.",
+  "requiresFlagFrom": "level10"
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Basecamp CTF — Giảng viên</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Basecamp CTF, trang người chơi">
+        <span class="brand-mark">B_</span>
+        <span>BASECAMP <b>CTF</b></span>
+      </a>
+      <div class="system-status"><span></span> Trang giảng viên</div>
+    </header>
+
+    <main class="admin-main">
+      <section id="login-panel" class="unlock-panel panel admin-login">
+        <h1>Đăng nhập giảng viên</h1>
+        <form id="login-form">
+          <label for="token">Admin token</label>
+          <input id="token" type="password" required autocomplete="current-password" spellcheck="false">
+          <button id="login-button" class="run-button" type="submit">Đăng nhập</button>
+          <p id="login-error" role="status"></p>
+        </form>
+      </section>
+
+      <section id="hint-panel" class="hidden" aria-labelledby="hint-heading">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">Quản lý gợi ý</p>
+            <h1 id="hint-heading">Gợi ý theo level</h1>
+            <p class="summary">Khi bật gợi ý, mọi người chơi đã mở khoá level đó sẽ thấy gợi ý trong vòng 15 giây. Trạng thái gợi ý được đặt lại khi server khởi động lại.</p>
+          </div>
+          <div class="admin-actions">
+            <button id="disable-all" class="secondary-button" type="button">Tắt tất cả</button>
+            <button id="logout" class="secondary-button" type="button">Đăng xuất</button>
+          </div>
+        </div>
+        <div id="admin-levels" class="admin-levels"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/admin.js" defer></script>
+  </body>
+</html>

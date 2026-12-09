@@ -1,0 +1,15 @@
+{
+  "title": "Level 9 — QuickNote",
+  "difficulty": "hard",
+  "summary": "QuickNote là ứng dụng ghi chú. Các ghi chú được lưu trong danh sách liên kết đơn (struct note), và con trỏ selected trỏ tới ghi chú đang được chọn để sửa. Đăng nhập sẽ tạo một phiên (struct session) với role guest. Không ai được đăng nhập bằng tên admin.\n\nInput: mỗi dòng là một lệnh.\n- add <nội dung>: thêm ghi chú\n- list: xem danh sách ghi chú\n- select <i>: chọn ghi chú thứ i (đếm từ 0)\n- edit <nội dung>: sửa ghi chú đang chọn\n- delete <i>: xoá ghi chú thứ i\n- login <tên>: đăng nhập\n- whoami: xem tên và role\n- admin: vào trang quản trị (chỉ dành cho role admin)\nVí dụ:\nadd mua sua\nadd hoc C\nselect 1\nedit hoc con tro\nlist\n\nMục tiêu: có được role admin rồi dùng lệnh admin để lấy khoá sao lưu (flag).",
+  "concepts": [
+    "linked list",
+    "con trỏ",
+    "malloc/free",
+    "struct"
+  ],
+  "inputMode": "stdin",
+  "generatorEnabled": true,
+  "hint": "Thử chuỗi lệnh: add a → select 0 → delete 0 → login bob → edit xyz → whoami. Tên người dùng vừa bị đổi dù bạn chỉ sửa ghi chú! delete_note() free node nhưng con trỏ selected vẫn trỏ vào vùng nhớ đó, và malloc() trong login() đã cấp lại đúng vùng nhớ ấy (so sánh sizeof(struct note) với sizeof(struct session)). Đặt hai struct chồng lên nhau để biết text[16..31] trùng với trường nào.",
+  "requiresFlagFrom": "level8"
+}

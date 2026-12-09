@@ -1,0 +1,15 @@
+{
+  "title": "Level 2 — PhotoPro",
+  "difficulty": "easy",
+  "summary": "PhotoPro là phần mềm chỉnh ảnh, cần license key để kích hoạt. Hàm is_valid_license() gọi 4 hàm nhỏ has_valid_...(), mỗi hàm kiểm tra một điều kiện. Key chỉ hợp lệ khi thoả mãn cả 4 điều kiện.\n\nInput: license key dạng XXXX-XXXX-XXXX.\nVí dụ: ABCD-1234-WXYZ\n\nMục tiêu: tự tạo một key hợp lệ để kích hoạt phần mềm và nhận mã kích hoạt (flag).",
+  "concepts": [
+    "hàm",
+    "vòng lặp",
+    "char",
+    "if/else"
+  ],
+  "inputMode": "argv",
+  "generatorEnabled": true,
+  "hint": "Key gồm 3 nhóm. key + 5 trỏ tới đầu nhóm 2, key + 10 trỏ tới đầu nhóm 3. Nhóm 2 là 4 chữ số có tổng chia hết cho 7, ví dụ 7000. Với nhóm 2 là 7000, ký tự đầu của nhóm 3 phải là 'A' + 7 + 0 = 'H'. Hãy tự tính 3 ký tự còn lại theo has_valid_checksum().",
+  "requiresFlagFrom": "level1"
+}

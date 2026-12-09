@@ -1,0 +1,14 @@
+{
+  "name": "cslt-ctf-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nền tảng CTF C/C++ cơ bản cho lớp học",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Level 8 — Tủ đồ thông minh",
+  "difficulty": "hard",
+  "summary": "Đây là tủ đồ thông minh ở thư viện. Mỗi lần sử dụng, chương trình sinh ngẫu nhiên một mã PIN 6 số mà chỉ chủ tủ nhận được qua SMS. Đầu tiên greet_user() hỏi tên người dùng, sau đó verify_pin() cho nhập PIN tối đa 3 lần. Nhập đúng PIN thì tủ mở.\n\nInput: dòng đầu là tên, các dòng sau là PIN, mỗi dòng một lần thử.\nVí dụ:\nNguyen Van A\n123456\n654321\n\nMục tiêu: mở được tủ số 42 để lấy đồ bên trong (flag) mà không cần biết PIN.",
+  "concepts": [
+    "hàm",
+    "vòng lặp",
+    "biến cục bộ"
+  ],
+  "inputMode": "stdin",
+  "generatorEnabled": true,
+  "hint": "Đọc lại vòng lặp trong verify_pin(): biến ok chỉ được gán sau khi đọc được một dòng PIN. Nếu input kết thúc ngay sau dòng tên (không gửi dòng PIN nào) thì hàm trả về giá trị gì? Biến cục bộ chưa được gán sẽ mang giá trị còn sót lại trên stack từ hàm được gọi trước đó, ở đây là greet_user() với mảng name[64]. Thử với tên ngắn, rồi với tên rất dài.",
+  "requiresFlagFrom": "level7"
+}

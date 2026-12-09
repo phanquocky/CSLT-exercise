@@ -1,0 +1,15 @@
+{
+  "title": "Level 10 — IoT Bootloader",
+  "difficulty": "insane",
+  "summary": "Bootloader của thiết bị IoT nhận firmware dạng Intel HEX và ghi vào bộ nhớ flash 64 byte (struct bootloader, nằm trên stack). Ngay sau flash là giá trị canary dùng để phát hiện tràn bộ đệm, rồi tới cờ secure_boot. Khi nhận xong firmware: nếu canary bị thay đổi thì bootloader dừng lại; nếu secure_boot đang bật thì bootloader từ chối firmware chưa có chữ ký của nhà sản xuất.\n\nInput: mỗi dòng là một record dạng :LLAAAATT[DD...]CC, viết bằng chữ số hex.\n- LL: số byte dữ liệu\n- AAAA: địa chỉ ghi trong flash\n- TT: loại record, 00 là dữ liệu, 01 là kết thúc\n- DD...: dữ liệu, mỗi byte gồm 2 chữ số hex\n- CC: checksum, là byte bù 2 của tổng mọi byte đứng trước nó (LL, AAAA, TT, DD...)\nVí dụ (ghi 4 byte DE AD BE EF vào địa chỉ 0 rồi kết thúc):\n:04000000DEADBEEFC4\n:00000001FF\n\nMục tiêu: làm bootloader khởi động firmware với secure boot đã tắt để vào debug console (flag).",
+  "concepts": [
+    "stack",
+    "buffer overflow",
+    "canary",
+    "endianness"
+  ],
+  "inputMode": "stdin",
+  "generatorEnabled": true,
+  "hint": "Gửi record :08003C004141414141414141B4 (ghi 8 byte 0x41 vào địa chỉ 0x3C). flash_write() chấp nhận vì chỉ kiểm tra địa chỉ bắt đầu, nhưng bootloader báo stack smashing: bạn đã ghi tràn qua flash[63] và đè lên guard. Hãy ghi lại đúng giá trị STACK_GUARD theo little-endian (byte thấp nhất trước) rồi tiếp tục ghi sang secure_boot. Nhớ tính lại checksum cho record mới.",
+  "requiresFlagFrom": "level9"
+}

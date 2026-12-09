@@ -1,0 +1,15 @@
+{
+  "title": "Level 7 — Hầm Ngục Cổ",
+  "difficulty": "medium",
+  "summary": "Hầm Ngục Cổ là game nhập vai dạng văn bản. Nhân vật (struct player) có tên, vàng, cấp độ và túi đồ 8 ô đánh số từ 1 đến 8. Bạn chỉ có thể cất vật phẩm vào túi, mỗi ô chứa từ 1 đến 99 vật phẩm. Hầm bí mật chỉ mở cho nhân vật cấp 99, còn bạn đang ở cấp 3.\n\nInput: mỗi dòng là một lệnh.\n- put <ô> <mã vật phẩm> <số lượng>: cất vật phẩm vào ô (danh sách mã vật phẩm được in khi chạy)\n- bag: xem túi đồ\n- stats: xem cấp độ và số vàng\n- dungeon: vào hầm bí mật\nVí dụ:\nput 1 1 5\nbag\nstats\n\nMục tiêu: đạt cấp 99 rồi dùng lệnh dungeon để mở rương báu (flag).",
+  "concepts": [
+    "mảng",
+    "struct",
+    "if/else",
+    "con trỏ"
+  ],
+  "inputMode": "stdin",
+  "generatorEnabled": true,
+  "hint": "Thử hai lệnh \"put 0 1 5\" rồi \"stats\". Ô số 0 lẽ ra không tồn tại, nhưng cấp độ và số vàng của bạn vừa thay đổi. put_item() chỉ chặn slot > 8 và ghi vào bag[slot - 1]. Vẽ struct player ra giấy (name 16 byte, mỗi int 4 byte, mỗi ô túi 8 byte) để xem bag[-1].item_id và bag[-1].quantity trùng với trường nào.",
+  "requiresFlagFrom": "level6"
+}

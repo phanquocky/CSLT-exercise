@@ -1,0 +1,14 @@
+{
+  "title": "Level 6 — Router Wi-Fi",
+  "difficulty": "medium",
+  "summary": "Đây là trang cấu hình Wi-Fi của router. Cấu hình (struct wifi_config) gồm tên Wi-Fi (SSID), mật khẩu và kênh. Mật khẩu được nạp sẵn và chính là flag. Bạn được đổi SSID. Sau khi lưu, chương trình in trạng thái router, trong đó mật khẩu luôn hiển thị là ********.\n\nInput: tên Wi-Fi mới, dài 1–32 ký tự.\nVí dụ: NhaTro_Tang3\n\nMục tiêu: làm cho chương trình để lộ mật khẩu Wi-Fi (flag).",
+  "concepts": [
+    "struct",
+    "string",
+    "thư viện chuẩn"
+  ],
+  "inputMode": "argv",
+  "generatorEnabled": true,
+  "hint": "printf(\"%s\") in từng ký tự cho tới khi gặp '\\0'. Theo tài liệu của strncpy(dst, src, n): nếu src dài từ n ký tự trở lên thì strncpy chép đúng n ký tự và không thêm '\\0'. Mảng ssid dài bao nhiêu byte, SSID được phép dài tối đa bao nhiêu ký tự, và trường nào nằm ngay sau ssid trong struct wifi_config?",
+  "requiresFlagFrom": "level5"
+}

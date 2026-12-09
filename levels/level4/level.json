@@ -1,0 +1,14 @@
+{
+  "title": "Level 4 — ConcertPay",
+  "difficulty": "medium",
+  "summary": "ConcertPay là ví điện tử, bản nâng cấp sau sự cố ở level 1: số dư giờ được lưu bằng long long. Ví của bạn có 50.000 đ. Hàm withdraw() rút tiền khỏi ví, chấp nhận cả số âm (gõ -20000 cũng là rút 20000) và từ chối số tiền lớn hơn số dư. Sau giao dịch, nếu số dư từ 1 tỷ đ trở lên thì ví được nâng hạng Kim Cương.\n\nInput: số tiền muốn rút (số nguyên, có thể âm).\nVí dụ: 20000 hoặc -20000\n\nMục tiêu: đạt số dư từ 1.000.000.000 đ để lên hạng Kim Cương và nhận quà (flag).",
+  "concepts": [
+    "kiểu dữ liệu",
+    "hàm",
+    "thư viện chuẩn"
+  ],
+  "inputMode": "argv",
+  "generatorEnabled": true,
+  "hint": "Phạm vi của int là từ -2.147.483.648 đến 2.147.483.647: phía âm có nhiều hơn phía dương một số. Thử rút -2147483647 và xem chương trình báo gì. Vậy với số âm nhỏ nhất, abs() trả về số dương nào? Theo dõi withdraw() với giá trị đó: điều kiện amount > balance còn chặn được không, và balance -= amount cho kết quả gì?",
+  "requiresFlagFrom": "level3"
+}

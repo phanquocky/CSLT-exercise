@@ -1,0 +1,14 @@
+{
+  "title": "Level 3 — SmartBank",
+  "difficulty": "easy",
+  "summary": "SmartBank là ngân hàng mini có 3 tài khoản. Bạn sở hữu tài khoản #1 (100 đ) và #2 (0 đ), còn #3 là của ngân hàng. Bạn chỉ được chuyển tiền đi từ tài khoản của mình. Hàm transfer() từ chối số tiền ≤ 0 và số tiền lớn hơn số dư.\n\nInput: mỗi dòng là một lệnh, tối đa 20 lệnh. Có thể dùng tab \"Code sinh input\" để in nhiều lệnh bằng vòng lặp.\n- transfer <từ> <đến> <số tiền>: chuyển tiền\n- balance: xem số dư các tài khoản\n- giftcard: dùng tài khoản #1 mua thẻ quà tặng giá 1.000.000 đ\nVí dụ:\ntransfer 1 2 50\nbalance\n\nMục tiêu: có đủ 1.000.000 đ trong tài khoản #1 rồi dùng lệnh giftcard để nhận mã thẻ quà tặng (flag).",
+  "concepts": [
+    "struct",
+    "con trỏ",
+    "hàm"
+  ],
+  "inputMode": "stdin",
+  "generatorEnabled": true,
+  "hint": "Thử hai lệnh \"transfer 1 1 10\" rồi \"balance\". Chuyển tiền từ tài khoản #1 sang chính nó, số dư lẽ ra không đổi... nhưng thực tế thì sao? Theo dõi from_after và to_after trong transfer() khi from và to cùng trỏ tới một tài khoản. Sau đó tính xem cần lặp lại bao nhiêu lần, mỗi lần chuyển bao nhiêu, để vượt 1.000.000 đ trong 20 lệnh.",
+  "requiresFlagFrom": "level2"
+}

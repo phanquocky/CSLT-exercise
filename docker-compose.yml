@@ -1,0 +1,33 @@
+services:
+  web:
+    build: .
+    environment:
+      PORT: 3000
+      MAX_CONCURRENT_RUNS: 12
+      CHALLENGE_IMAGE: cslt-ctf-challenges:latest
+      CODEGEN_IMAGE: cslt-ctf-codegen:latest
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-123456789}
+    ports:
+      - "3000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      challenge-image:
+        condition: service_completed_successfully
+      codegen-image:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  challenge-image:
+    image: cslt-ctf-challenges:latest
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.challenges
+    command: ["/bin/true"]
+
+  codegen-image:
+    image: cslt-ctf-codegen:latest
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.codegen
+    command: ["/bin/true"]

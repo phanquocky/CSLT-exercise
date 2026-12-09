@@ -1,0 +1,13 @@
+{
+  "title": "Level 1 — ConcertTix",
+  "difficulty": "easy",
+  "summary": "ConcertTix là chương trình bán vé VIP. Ví của bạn có 200.000 đ, mỗi vé giá 1.000.000 đ. Chương trình tính thành tiền = số vé × giá vé, so với số dư trong ví rồi mới cho thanh toán. Mỗi đơn được mua từ 1 đến 10.000 vé.\n\nInput: số vé muốn mua (số nguyên dương).\nVí dụ: 2\n\nMục tiêu: thanh toán thành công để chương trình in ra mã vé (flag).",
+  "concepts": [
+    "biến",
+    "kiểu dữ liệu",
+    "int"
+  ],
+  "inputMode": "argv",
+  "generatorEnabled": true,
+  "hint": "Thử mua 5000 vé rồi nhìn dòng \"Thành tiền\": 5000 × 1.000.000 phải là 5.000.000.000, nhưng chương trình in ra một số khác hẳn. Biến int chỉ chứa được tối đa 2.147.483.647; vượt quá thì giá trị bị \"quay vòng\". Hãy tìm số vé sao cho thành tiền sau khi quay vòng nhỏ hơn số dư trong ví."
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Phòng lab CTF C/C++ cơ bản">
+    <title>Basecamp CTF</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Basecamp CTF, trang chủ">
+        <span class="brand-mark">B_</span>
+        <span>BASECAMP <b>CTF</b></span>
+      </a>
+      <div class="system-status"><span></span> Sandbox sẵn sàng</div>
+    </header>
+
+    <main>
+      <aside class="sidebar" aria-label="Danh sách level">
+        <div class="sidebar-heading">
+          <p class="eyebrow">Lộ trình</p>
+          <h1>Thử thách</h1>
+        </div>
+        <nav id="level-list" class="level-list" aria-label="Chọn level"></nav>
+        <div class="sidebar-note">
+          <span class="note-icon">i</span>
+          <p>Mỗi lần chạy được cô lập trong một sandbox riêng.</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="challenge-header">
+          <div>
+            <p class="eyebrow">Thử thách hiện tại <span id="difficulty" class="difficulty" hidden></span></p>
+            <h2 id="challenge-title">Đang tải…</h2>
+            <p id="challenge-summary" class="summary"></p>
+          </div>
+          <div id="concepts" class="concepts" aria-label="Kiến thức liên quan"></div>
+        </div>
+
+        <section id="unlock-panel" class="unlock-panel panel hidden" aria-labelledby="unlock-heading">
+          <h3 id="unlock-heading">Mở khóa thử thách</h3>
+          <form id="unlock-form">
+            <label id="unlock-label" for="unlock-flag">Flag của level trước</label>
+            <input id="unlock-flag" type="text" required maxlength="128" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <button id="unlock-button" class="run-button" type="submit">Mở khóa</button>
+            <p id="unlock-error" role="status"></p>
+          </form>
+        </section>
+
+        <div id="challenge-panels" class="panels">
+          <section class="panel code-panel" aria-labelledby="source-heading">
+            <div class="panel-bar">
+              <div>
+                <span class="traffic red"></span><span class="traffic amber"></span><span class="traffic green"></span>
+                <h3 id="source-heading">level.c</h3>
+              </div>
+              <button id="copy-code" class="text-button" type="button">Sao chép code</button>
+            </div>
+            <pre class="code-wrap"><code id="source-code">Đang tải source code…</code></pre>
+          </section>
+
+          <section class="panel terminal-panel" aria-labelledby="terminal-heading">
+            <div class="panel-bar terminal-bar">
+              <div>
+                <span class="terminal-prompt">$_</span>
+                <h3 id="terminal-heading">Terminal</h3>
+              </div>
+              <span id="runtime" class="runtime">Chưa chạy</span>
+            </div>
+
+            <div class="terminal-body">
+              <div class="mode-tabs" role="tablist" aria-label="Cách nhập input">
+                <button class="mode-tab active" id="manual-tab" role="tab" aria-selected="true" aria-controls="manual-panel" type="button">Nhập trực tiếp</button>
+                <button class="mode-tab" id="generator-tab" role="tab" aria-selected="false" aria-controls="generator-panel" type="button">Code sinh input</button>
+              </div>
+
+              <div id="manual-panel" class="input-panel" role="tabpanel" aria-labelledby="manual-tab">
+                <label for="challenge-input">Input cho chương trình</label>
+                <div class="command-input"><span>&gt;</span><textarea id="challenge-input" rows="3" spellcheck="false" placeholder="Nhập input rồi nhấn Chạy…"></textarea></div>
+              </div>
+
+              <div id="generator-panel" class="input-panel hidden" role="tabpanel" aria-labelledby="generator-tab">
+                <div class="generator-label">
+                  <label for="generator-code">Chương trình in input ra stdout</label>
+                  <select id="language" aria-label="Ngôn ngữ">
+                    <option value="cpp">C++</option>
+                    <option value="c">C</option>
+                  </select>
+                </div>
+                <textarea id="generator-code" class="generator-code" rows="8" spellcheck="false">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "input";  // Thay bằng input của level.
+    return 0;
+}</textarea>
+              </div>
+
+              <button id="run-button" class="run-button" type="button"><span>Chạy trong sandbox</span><kbd>Ctrl Enter</kbd></button>
+
+              <div class="output-heading">
+                <span>OUTPUT</span>
+                <button id="clear-output" class="text-button" type="button">Xóa</button>
+              </div>
+              <pre id="output" class="output" aria-label="Kết quả chương trình" aria-live="polite" tabindex="0"><span class="muted">Kết quả chương trình sẽ hiện ở đây.</span></pre>
+
+              <details id="hint-box" class="hint" hidden>
+                <summary>Gợi ý từ giảng viên</summary>
+                <p id="hint-text"></p>
+              </details>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
