@@ -24,9 +24,9 @@ npm start
 
 ## Gợi ý và trang giảng viên
 
-Gợi ý của mọi level bị ẩn với người chơi. Giảng viên mở <http://localhost:3000/admin>, đăng nhập bằng mật khẩu mặc định `123456789` rồi bật/tắt gợi ý cho từng level. Khi bật, mọi người chơi đã mở khoá level đó sẽ thấy gợi ý trong vòng 15 giây mà không cần tải lại trang.
+Giảng viên mở <http://localhost:3000/admin>, đăng nhập bằng mật khẩu mặc định `123456789` rồi bật/tắt gợi ý cho từng level. Sinh viên đã mở khoá level sẽ thấy thông báo ở giữa màn hình sau khoảng 5 giây khi đang mở tab. Sau khi đóng thông báo, nội dung gợi ý vẫn nằm ở đầu level cho đến khi giảng viên tắt.
 
-Muốn đổi mật khẩu, đặt `ADMIN_TOKEN=...` trong file `.env` cạnh `docker-compose.yml`. Trạng thái bật/tắt gợi ý chỉ lưu trong bộ nhớ, nên sẽ được đặt lại khi server khởi động lại.
+Muốn đổi mật khẩu, đặt `ADMIN_TOKEN=...` trong file `.env` cạnh `docker-compose.yml`. Trạng thái bật/tắt gợi ý được lưu trong Docker volume `hint-state`, hoặc trong `.ctf-state/hints.json` khi chạy bằng `npm start`.
 
 ## Thêm level
 

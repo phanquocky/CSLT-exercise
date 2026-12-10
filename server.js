@@ -20,6 +20,7 @@ const MAX_QUEUE_SIZE = Number(process.env.MAX_QUEUE_SIZE || 100);
 const DIFFICULTIES = ["easy", "medium", "hard", "insane"];
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN?.trim() || "123456789";
 const MAX_ADMIN_FAILURES = 10;
+const HINT_STATE_FILE = process.env.HINT_STATE_FILE || path.join(ROOT, ".ctf-state", "hints.json");
 
 function loadChallenges(levelsDir) {
   const ids = fs.readdirSync(levelsDir, { withFileTypes: true })
@@ -96,7 +97,33 @@ class RunQueue {
 const runQueue = new RunQueue(MAX_CONCURRENT_RUNS, MAX_QUEUE_SIZE);
 const rateBuckets = new Map();
 const adminFailures = new Map();
-const enabledHints = new Set();
+let enabledHints = loadEnabledHints();
+
+function loadEnabledHints() {
+  try {
+    const ids = JSON.parse(fs.readFileSync(HINT_STATE_FILE, "utf8"));
+    if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) {
+      throw new Error("File trạng thái gợi ý không hợp lệ.");
+    }
+    return new Set(ids.filter((id) => challengeById.has(id)));
+  } catch (error) {
+    if (error.code === "ENOENT") return new Set();
+    throw error;
+  }
+}
+
+function setHintEnabled(id, enabled) {
+  if (enabledHints.has(id) === enabled) return;
+  const next = new Set(enabledHints);
+  if (enabled) next.add(id);
+  else next.delete(id);
+
+  fs.mkdirSync(path.dirname(HINT_STATE_FILE), { recursive: true });
+  const temporary = HINT_STATE_FILE + ".tmp";
+  fs.writeFileSync(temporary, JSON.stringify([...next]) + "\n", { mode: 0o600 });
+  fs.renameSync(temporary, HINT_STATE_FILE);
+  enabledHints = next;
+}
 
 function json(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -406,8 +433,7 @@ async function handleAdmin(req, res, pathname) {
     if (!challenge) return json(res, 404, { error: "Không tìm thấy level." });
     const body = await readJson(req);
     if (typeof body?.enabled !== "boolean") return json(res, 400, { error: "enabled phải là true hoặc false." });
-    if (body.enabled) enabledHints.add(challenge.id);
-    else enabledHints.delete(challenge.id);
+    setHintEnabled(challenge.id, body.enabled);
     console.log(`[admin] ${body.enabled ? "Bật" : "Tắt"} gợi ý ${challenge.id}`);
     return json(res, 200, adminLevels());
   }
@@ -445,7 +471,11 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/api/levels") {
       return json(res, 200, challenges.map((challenge) => publicChallenge(req, challenge)));
     }
-    if (req.method === "GET" && url.pathname === "/api/hints") return json(res, 200, publicHints(req));
+    if (req.method === "GET" && url.pathname === "/api/levels/hints") return json(res, 200, publicHints(req));
+    if (req.method === "GET" && url.pathname === "/api/hints") {
+      res.writeHead(307, { Location: "/api/levels/hints", "Cache-Control": "no-store" });
+      return res.end();
+    }
     if (req.method === "GET" && url.pathname === "/api/health") return json(res, 200, { ok: true, queue: runQueue.stats() });
     if (url.pathname.startsWith("/api/admin/")) return await handleAdmin(req, res, url.pathname);
 

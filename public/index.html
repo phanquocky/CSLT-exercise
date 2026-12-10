@@ -39,6 +39,11 @@
           <div id="concepts" class="concepts" aria-label="Kiến thức liên quan"></div>
         </div>
 
+        <section id="hint-box" class="hint" aria-labelledby="hint-heading" hidden>
+          <h3 id="hint-heading">Gợi ý từ giảng viên</h3>
+          <p id="hint-text"></p>
+        </section>
+
         <section id="unlock-panel" class="unlock-panel panel hidden" aria-labelledby="unlock-heading">
           <h3 id="unlock-heading">Mở khóa thử thách</h3>
           <form id="unlock-form">
@@ -106,16 +111,17 @@ int main() {
               </div>
               <pre id="output" class="output" aria-label="Kết quả chương trình" aria-live="polite" tabindex="0"><span class="muted">Kết quả chương trình sẽ hiện ở đây.</span></pre>
 
-              <details id="hint-box" class="hint" hidden>
-                <summary>Gợi ý từ giảng viên</summary>
-                <p id="hint-text"></p>
-              </details>
             </div>
           </section>
         </div>
       </section>
     </main>
 
+    <dialog id="hint-notice" class="hint-notice" aria-labelledby="hint-notice-title" aria-describedby="hint-notice-levels">
+      <h2 id="hint-notice-title">Đã có gợi ý!</h2>
+      <p id="hint-notice-levels"></p>
+      <button id="dismiss-hint-notice" type="button" autofocus>Đã hiểu</button>
+    </dialog>
     <div id="toast" class="toast" role="status"></div>
     <script src="/app.js" defer></script>
   </body>

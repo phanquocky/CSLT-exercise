@@ -5,7 +5,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
+const { mkdtempSync, rmSync } = require("node:fs");
+const { execFileSync } = require("node:child_process");
 process.env.ADMIN_TOKEN = "test-admin-token";
+const stateDirectory = mkdtempSync(path.join(os.tmpdir(), "ctf-hints-"));
+process.env.HINT_STATE_FILE = path.join(stateDirectory, "hints.json");
+test.after(() => rmSync(stateDirectory, { recursive: true, force: true }));
 const { server, RunQueue, sandboxArgs, loadChallenges } = require("../server");
 
 test("discovers C and C++ level folders in numeric order", async (t) => {
@@ -124,7 +129,10 @@ test("hints stay hidden until an admin enables them", async (t) => {
 
   const levels = await (await fetch(`${base}/api/levels`)).json();
   assert.ok(levels.every((level) => level.hint === null));
-  assert.deepEqual(await (await fetch(`${base}/api/hints`)).json(), {});
+  assert.deepEqual(await (await fetch(`${base}/api/levels/hints`)).json(), {});
+  const redirect = await fetch(`${base}/api/hints`, { redirect: "manual" });
+  assert.equal(redirect.status, 307);
+  assert.equal(redirect.headers.get("location"), "/api/levels/hints");
 
   assert.equal((await fetch(`${base}/api/admin/levels`)).status, 401);
   assert.equal((await fetch(`${base}/api/admin/levels`, { headers: { "X-Admin-Token": "wrong" } })).status, 401);
@@ -141,14 +149,25 @@ test("hints stay hidden until an admin enables them", async (t) => {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled: true })
   })).status, 401);
 
-  const hints = await (await fetch(`${base}/api/hints`)).json();
+  const hints = await (await fetch(`${base}/api/levels/hints`)).json();
   assert.deepEqual(Object.keys(hints), ["level1"]);
   const visible = await (await fetch(`${base}/api/levels`)).json();
   assert.equal(visible[0].hint, adminLevels[0].hint);
   assert.equal(visible[1].hint, null);
 
+  const readPersistedHints = () => JSON.parse(execFileSync(process.execPath, ["-e", `
+    const { server } = require(${JSON.stringify(require.resolve("../server"))});
+    server.listen(0, "127.0.0.1", async () => {
+      const response = await fetch("http://127.0.0.1:" + server.address().port + "/api/levels/hints");
+      console.log(JSON.stringify(await response.json()));
+      server.close();
+    });
+  `], { encoding: "utf8", timeout: 5000 }));
+  assert.deepEqual(readPersistedHints(), hints);
+
   assert.equal((await enable("level1", false)).status, 200);
   assert.equal((await enable("level2", false)).status, 200);
-  assert.deepEqual(await (await fetch(`${base}/api/hints`)).json(), {});
+  assert.deepEqual(await (await fetch(`${base}/api/levels/hints`)).json(), {});
+  assert.deepEqual(readPersistedHints(), {});
   assert.equal((await fetch(`${base}/admin`)).status, 200);
 });

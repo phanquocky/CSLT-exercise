@@ -3,7 +3,9 @@
 const state = { levels: [], current: null, mode: "manual", running: false };
 const $ = (selector) => document.querySelector(selector);
 const DIFFICULTY_LABELS = { easy: "Dễ", medium: "Trung bình", hard: "Khó", insane: "Siêu khó" };
-const HINT_POLL_MS = 15_000;
+const HINT_POLL_MS = 5_000;
+const pendingHintNotices = new Set();
+let refreshingHints = false;
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -40,6 +42,26 @@ function showHint(level) {
   const visible = Boolean(level && !level.locked && level.hint);
   $("#hint-box").hidden = !visible;
   $("#hint-text").textContent = visible ? level.hint : "";
+}
+
+function updateHintNotice(opened = []) {
+  for (const level of opened) pendingHintNotices.add(level);
+  for (const level of pendingHintNotices) {
+    if (level.locked || !level.hint) pendingHintNotices.delete(level);
+  }
+
+  const notice = $("#hint-notice");
+  if (!pendingHintNotices.size) {
+    if (notice.open) notice.close();
+    return;
+  }
+  $("#hint-notice-levels").textContent = [...pendingHintNotices].map(shortTitle).join(", ");
+  if (!notice.open) notice.showModal();
+}
+
+function dismissHintNotice() {
+  pendingHintNotices.clear();
+  $("#hint-notice").close();
 }
 
 async function request(url, options) {
@@ -142,6 +164,7 @@ async function selectLevel(level) {
     if (state.current !== level) return;
     if (error.status === 403) {
       level.locked = true;
+      updateHintNotice();
       return selectLevel(level);
     }
     $("#source-code").textContent = error.message;
@@ -227,6 +250,7 @@ async function runChallenge() {
     setResult(level, `${error.message}${error.details ? `\n\n${error.details}` : ""}`, "Thất bại", true);
     if (error.status === 403 && level.requiresFlagFrom) {
       level.locked = true;
+      updateHintNotice();
       if (state.current === level) await selectLevel(level);
       else renderLevelList();
     }
@@ -238,16 +262,20 @@ async function runChallenge() {
 }
 
 async function refreshHints() {
+  if (refreshingHints || document.hidden) return;
+  refreshingHints = true;
   let hints;
   try {
-    hints = await request("/api/hints");
+    hints = await request("/api/levels/hints", { signal: AbortSignal.timeout(HINT_POLL_MS) });
   } catch {
     return;
+  } finally {
+    refreshingHints = false;
   }
   const opened = [];
   let changed = false;
   for (const level of state.levels) {
-    const hint = hints[level.id] ?? null;
+    const hint = level.locked ? null : hints[level.id] ?? null;
     if (hint !== level.hint) changed = true;
     if (hint && !level.hint) opened.push(level);
     level.hint = hint;
@@ -255,9 +283,7 @@ async function refreshHints() {
   if (!changed) return;
   renderLevelList();
   showHint(state.current);
-  if (opened.length) {
-    toast("Giảng viên vừa mở gợi ý: " + opened.map(shortTitle).join(", "), 5000);
-  }
+  updateHintNotice(opened);
 }
 
 async function init() {
@@ -265,8 +291,12 @@ async function init() {
     state.levels = await request("/api/levels");
     if (!state.levels.length) throw new Error("Chưa có level nào.");
     const selected = state.levels.find((level) => "#" + level.id === location.hash);
-    await selectLevel(selected || state.levels[0]);
+    selectLevel(selected || state.levels[0]);
+    updateHintNotice(state.levels.filter((level) => !level.locked && level.hint));
+    refreshHints();
     setInterval(refreshHints, HINT_POLL_MS);
+    document.addEventListener("visibilitychange", refreshHints);
+    window.addEventListener("online", refreshHints);
   } catch (error) {
     showOutput(error.message, true);
   }
@@ -276,6 +306,11 @@ $("#manual-tab").addEventListener("click", () => setMode("manual"));
 $("#generator-tab").addEventListener("click", () => setMode("generator"));
 $("#run-button").addEventListener("click", runChallenge);
 $("#unlock-form").addEventListener("submit", unlockLevel);
+$("#dismiss-hint-notice").addEventListener("click", dismissHintNotice);
+$("#hint-notice").addEventListener("cancel", (event) => {
+  event.preventDefault();
+  dismissHintNotice();
+});
 $("#clear-output").addEventListener("click", () => {
   if (state.current) setResult(state.current, "Kết quả chương trình sẽ hiện ở đây.", "Chưa chạy");
 });
