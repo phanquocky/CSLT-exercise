@@ -8,6 +8,8 @@ Yêu cầu Docker Desktop/Docker Engine đang chạy.
 
 ```bash
 docker compose up -d --build
+brew install cloudflared                          
+cloudflared tunnel --url http://localhost:3000 
 ```
 
 Mở <http://localhost:3000>. Dịch vụ chạy nền sau khi đóng terminal. Xem trạng thái bằng `docker compose ps` và dừng bằng `docker compose stop`.
